@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Pinterest Domain Verification -->
+    <meta name="p:domain_verify" content="6024e85e72131f371204752a3bd185ff"/>
+    
+    <title>MAISON OVAL | Lifestyle Essentials</title>
+    
+    <style>
+        /* Design Tokens & Theme Variables */
+        :root {
+            /* Light Theme (Default) */
+            --bg-main: #fcfbfa;
+            --bg-card: #f5f3f0;
+            --text-main: #1c1b1a;
+            --text-muted: #706e6b;
+            --accent: #a38a75;
+            --border: rgba(28, 27, 26, 0.08);
+            --toggle-bg: #e2e0db;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Toggle Variables */
+            --bg-main: #121211;
+            --bg-card: #1c1c1a;
+            --text-main: #f5f3f0;
+            --text-muted: #a19f9c;
+            --accent: #d1bfa7;
+            --border: rgba(245, 243, 240, 0.08);
+            --toggle-bg: #2d2d2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+        }
+
+        /* Smooth Anchor Scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+        /* Navigation Bar */
+        header {
+            background: rgba(var(--bg-main), 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Modern Dark/Light Toggle Button */
+        .theme-toggle-btn {
+            background: var(--toggle-bg);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero / Header Brand Banner */
+        .hero {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 7rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .cta-btn {
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            background: transparent;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-main);
+        }
+
+        /* Horizontal Filter Bar */
+        .categories-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .categories-bar {
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .categories-bar::-webkit-scrollbar { display: none; }
+
+        .category-chip {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .category-chip.active, .category-chip:hover {
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        /* Clean Functional Product Grid */
+        .store-container {
+            max-width: 1300px;
+            margin: 4rem auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 3rem 2rem;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Structural Container for Image Assets */
+        .product-image-container {
+            position: relative;
+            height: 360px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .image-placeholder {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .product-card:hover .product-image-container {
+            opacity: 0.85;
+        }
+
+        /* Absolute Badging inside Container */
+        .badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        /* Descriptive Text Block */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .product-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .product-price {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 0.2rem;
+        }
+
+        /* Elegant Minimalist Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 5rem 2rem 4rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive UI Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding: 4rem 1rem; }
+            .footer-links { gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Area -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">MAISON OVAL</a>
+            <div class="nav-right">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#shop">Shop All</a></li>
+                        <li><a href="#">Digital</a></li>
+                        <li><a href="#">Apparel</a></li>
+                        <li><a href="#">Objects</a></li>
+                    </ul>
+                </nav>
+                <!-- Interactive Dark/Light Toggle Component -->
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme">🌓</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Refined Branding Section -->
+    <section class="hero">
+        <h1>Consciously crafted <br>essentials for <em>every day</em>.</h1>
+        <p>A beautiful balance of physical apparel, custom tableware, and high-fidelity digital art backdrops.</p>
+        <a href="#shop" class="cta-btn">View Store</a>
+    </section>
+
+    <!-- Shop Categorization Hub -->
+    <div class="categories-container" id="shop">
+        <div class="categories-bar">
+            <button class="category-chip active">All Objects</button>
+            <button class="category-chip">Wallpapers</button>
+            <button class="category-chip">Clothes</button>
+            <button class="category-chip">Mugs & Cups</button>
+            <button class="category-chip">Plates</button>
+            <button class="category-chip">Books</button>
+            <button class="category-chip">Bags</button>
+        </div>
+    </div>
+
+    <!-- Active Product Collection -->
+    <main class="store-container">
+        <div class="product-grid">
+            
+            <!-- Category: Wallpapers -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <span class="badge">Digital</span>
+                    <div class="image-placeholder">[ Wallpaper Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Wallpapers</span>
+                    <h3 class="product-title">Ethereal Sand Geometric Backdrop</h3>
+                    <div class="product-price">$4.50</div>
+                </div>
+            </div>
+
+            <!-- Category: Clothes -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <span class="badge">Premium</span>
+                    <div class="image-placeholder">[ Clothing Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Clothes</span>
+                    <h3 class="product-title">Organic Cotton Boxy Tee</h3>
+                    <div class="product-price">$38.00</div>
+                </div>
+            </div>
+
+            <!-- Category: Mugs & Cups -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="image-placeholder">[ Mug Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Mugs & Cups</span>
+                    <h3 class="product-title">Studio Ceramic Tea Cup</h3>
+                    <div class="product-price">$22.00</div>
+                </div>
+            </div>
+
+            <!-- Category: Plates -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="image-placeholder">[ Plate Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Plates</span>
+                    <h3 class="product-title">Earthware Matte Salad Plate</h3>
+                    <div class="product-price">$26.00</div>
+                </div>
+            </div>
+
+            <!-- Category: Books -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <span class="badge">New</span>
+                    <div class="image-placeholder">[ Book Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Books</span>
+                    <h3 class="product-title">Linen Bound Grid Notebook</h3>
+                    <div class="product-price">$18.00</div>
+                </div>
+            </div>
+
+            <!-- Category: Bags -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="image-placeholder">[ Bag Preview ]</div>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">Bags</span>
+                    <h3 class="product-title">Structured Heavy Canvas Tote</h3>
+                    <div class="product-price">$55.00</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Shipping Protocols</a>
+                <a href="#">Care Guide</a>
+                <a href="#">Privacy policy</a>
+            </div>
+            <p class="copyright">&copy; 2026 MAISON OVAL. Domain claimed via Pinterest.</p>
+        </div>
+    </footer>
+
+    <!-- Script Handling Theme Modification -->
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        // Check for client-saved system preferences
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        // Toggle engine switch click behavior
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            let targetTheme = 'light';
+            
+            if (currentTheme !== 'dark') {
+                targetTheme = 'dark';
+            }
+            
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        });
+    </script>
+</body>
+</html>
